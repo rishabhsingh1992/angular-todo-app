@@ -1,0 +1,68 @@
+<div class="sign-in__page">
+  <mat-card appearance="outlined" class="sign-in__card">
+    <mat-card-header class="sign-in__header">
+      <mat-card-title class="sign-in__title">Rocket Todo App</mat-card-title>
+      <mat-card-subtitle
+        >Rocket Todo helps you easily manage your personal and work
+        tasks</mat-card-subtitle
+      >
+    </mat-card-header>
+    <mat-card-content class="sign-in__content">
+      <form
+        [formGroup]="signInForm"
+        class="sign-in__form"
+        (ngSubmit)="onSubmit()"
+      >
+        <mat-form-field appearance="outline">
+          <mat-label>Email address</mat-label>
+          <input matInput formControlName="email" required />
+          <mat-icon matSuffix>mail</mat-icon>
+          @if (email.invalid) {
+          <mat-error>{{ emailErrorMessage }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            formControlName="password"
+            [type]="hide() ? 'password' : 'text'"
+          />
+          <button
+            matIconButton
+            matSuffix
+            (click)="clickEvent($event)"
+            type="button"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide()"
+          >
+            <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          @if (password.invalid) {
+          <mat-error>{{ passwordErrorMessage }}</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          matButton="elevated"
+          type="submit"
+          class="sign-in__submit"
+          [disabled]="signInForm.invalid"
+        >
+          Sign in
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="sign-in__actions">
+      <button
+        matButton="elevated"
+        class="sign-in__actions-link"
+        [routerLink]="['/auth/sign-up']"
+      >
+        Create new account
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

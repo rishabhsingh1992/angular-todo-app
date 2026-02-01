@@ -1,0 +1,44 @@
+.sign-in {
+  &__page {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+  }
+
+  &__card {
+    max-width: 448px;
+    padding: 24px 16px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  &__header {
+    margin-bottom: 64px;
+  }
+
+  &__title {
+    margin-bottom: 12px;
+  }
+
+  &__content {
+    margin-bottom: 24px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__submit {
+    padding-block: 32px;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+
+    &-link {
+      padding: 24px 18px;
+    }
+  }
+}

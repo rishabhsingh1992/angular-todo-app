@@ -1,0 +1,9 @@
+.sidebar {
+  padding: 24px;
+}
+
+mat-action-list {
+  button:not(:last-child) {
+    margin-bottom: 8px;
+  }
+}

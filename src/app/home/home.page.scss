@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+mat-sidenav-container {
+  height: 100%;
+}
+
+mat-sidenav-content {
+  display: grid;
+  justify-content: center;
+
+  padding: 1.5rem;
+}

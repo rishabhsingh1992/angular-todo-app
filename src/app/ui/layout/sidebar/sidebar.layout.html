@@ -1,0 +1,13 @@
+<div class="sidebar">
+  <button matButton="elevated" (click)="createTask()">Create</button>
+
+  <mat-action-list>
+    @for (list of lists$ | async; track list.id) {
+    <button mat-list-item (click)="onListSelected(list)">
+      {{ list.name }}
+    </button>
+    }
+  </mat-action-list>
+
+  <button matButton="elevated" (click)="createList()">Create new list</button>
+</div>

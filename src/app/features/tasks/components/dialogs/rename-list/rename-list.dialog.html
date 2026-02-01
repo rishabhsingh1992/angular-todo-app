@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Rename list</h2>
+
+<mat-dialog-content>
+  <mat-form-field>
+    <mat-label>Enter name</mat-label>
+    <input matInput [formControl]="listName" required />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>Cancel</button>
+
+  <button
+    matButton
+    [mat-dialog-close]="true"
+    (click)="renameList()"
+    cdkFocusInitial
+    [disabled]="listName.invalid"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

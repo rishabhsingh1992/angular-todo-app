@@ -1,0 +1,11 @@
+<app-header (sidenavToggleEvent)="sidenav.toggle()" />
+
+<mat-sidenav-container class="">
+  <mat-sidenav #sidenav mode="side" opened>
+    <app-sidebar />
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-list />
+  </mat-sidenav-content>
+</mat-sidenav-container>

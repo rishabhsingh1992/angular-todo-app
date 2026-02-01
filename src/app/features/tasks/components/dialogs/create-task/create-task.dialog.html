@@ -1,0 +1,18 @@
+<mat-dialog-content>
+  <mat-form-field>
+    <mat-label>Create task</mat-label>
+    <input matInput [formControl]="taskTitle" required />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button
+    matButton
+    [mat-dialog-close]="true"
+    (click)="createTask()"
+    cdkFocusInitial
+    [disabled]="taskTitle.invalid"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

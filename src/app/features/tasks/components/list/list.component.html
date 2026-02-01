@@ -1,0 +1,39 @@
+<mat-card class="list" appearance="outlined">
+  <mat-card-header class="list__header">
+    <mat-card-title>{{ (list | async)?.name }}</mat-card-title>
+
+    <button matIconButton [matMenuTriggerFor]="listMenu" aria-label="">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+  </mat-card-header>
+
+  <mat-menu #listMenu="matMenu" xPosition="before" yPosition="below">
+    <button mat-menu-item (click)="renameList()">Rename list</button>
+    <button mat-menu-item (click)="deleteList()">Delete list</button>
+  </mat-menu>
+
+  <mat-card-content>
+    <div>
+      @for (task of tasks$ | async; track task.id) {
+        <div class="list__item">
+          <mat-checkbox
+            [checked]="task.isCompleted"
+            (change)="onToggleTaskComplete(task.id, task.isCompleted)"
+            >{{ task.title }}</mat-checkbox
+          >
+
+          <button matIconButton [matMenuTriggerFor]="taskMenu" aria-label="">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </div>
+
+        <mat-menu #taskMenu="matMenu">
+          <button mat-menu-item (click)="deleteTask(task.id)">
+            <mat-icon>delete</mat-icon>
+            <span>Delete</span>
+          </button>
+        </mat-menu>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>
